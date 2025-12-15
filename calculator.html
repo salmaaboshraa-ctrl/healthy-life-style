@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Nutrition & Activity Calculator</h1>
+
+<div class="box">
+    <h2>Enter your details</h2>
+
+    <input id="weight" type="number" placeholder="Weight (kg)">
+    <br>
+    <input id="height" type="number" placeholder="Height (cm)">
+    <br>
+
+    <button onclick="calculateNutrition()">Calculate</button>
+
+    <p id="calories"></p>
+    <p id="proteins"></p>
+    <p id="fats"></p>
+    <p id="carbs"></p>
+    <p id="fiber"></p>
+    <p id="water"></p>
+    <p id="walking"></p>
+    <p id="advice"></p>
+
+    <!-- Finish button (hidden at first) -->
+    <button id="finishBtn" onclick="goToThankYou()" style="display:none;">
+        Finish
+    </button>
+</div>
+
+<script>
+function calculateNutrition() {
+    const weight = parseFloat(document.getElementById("weight").value);
+    const height = parseFloat(document.getElementById("height").value);
+
+    if (weight <= 0 || height <= 0 || isNaN(weight) || isNaN(height)) {
+        alert("Please enter valid weight and height");
+        return;
+    }
+
+    const calories = (weight * 24).toFixed(0);
+
+    const proteins = ((calories * 0.20) / 4).toFixed(1);
+    const fats = ((calories * 0.25) / 9).toFixed(1);
+    const carbs = ((calories * 0.55) / 4).toFixed(1);
+    const fiber = ((calories / 1000) * 14).toFixed(1);
+    const water = (weight * 0.035).toFixed(1);
+    const walking = ((weight / 70) * 5).toFixed(1);
+
+    let advice = "";
+    if (calories < 1800)
+        advice = "You may need to increase calorie intake with balanced meals.";
+    else if (calories > 2800)
+        advice = "Focus on maintaining a balanced diet and regular activity.";
+    else
+        advice = "Your calorie intake is within a healthy range. Keep it up!";
+
+    document.getElementById("calories").innerText =
+        "Estimated Daily Calories: " + calories + " kcal";
+    document.getElementById("proteins").innerText =
+        "Proteins: " + proteins + " g";
+    document.getElementById("fats").innerText =
+        "Fats: " + fats + " g";
+    document.getElementById("carbs").innerText =
+        "Carbohydrates: " + carbs + " g";
+    document.getElementById("fiber").innerText =
+        "Fibers: " + fiber + " g";
+    document.getElementById("water").innerText =
+        "Recommended water intake: " + water + " liters/day";
+    document.getElementById("walking").innerText =
+        "Recommended walking: " + walking + " km/day";
+    document.getElementById("advice").innerText = advice;
+
+    
+    document.getElementById("finishBtn").style.display = "inline-block";
+}
+
+function goToThankYou() {
+    window.location.href = "ThankYou.html";
+}
+</script>
+
+</body>
+</html>

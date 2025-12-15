@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Your Journey</h1>
+
+<p style="text-align:center; width: 90%; line-height: 1.5;">
+    Welcome to our healthy environment ! Start your healthy journey with us ↴
+</p>
+
+<input id="f" type="text" placeholder="First Name">
+<br>
+<input id="l" type="text" placeholder="Last Name">
+<br>
+
+<label for="gender">Select Gender:</label>
+<select id="gender">
+    <option value="">--Choose--</option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+</select>
+<br><br>
+
+<button onclick="goToNext()">Start</button>
+
+<script>
+function goToNext() {
+    let first = document.getElementById("f").value;
+    let last = document.getElementById("l").value;
+    let gender = document.getElementById("gender").value;
+
+    if(first === "" || last === "" || gender === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    window.location.href = "index.html?first=" + first + "&last=" + last + "&gender=" + gender;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Healthy Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 id="welcome"></h1>
+<p id="userGender"></p>
+<p id="greetingBefore"></p>
+<p id="greetingAfter"></p>
+
+<label for="goal">Choose your goal:</label>
+<select id="goal">
+    <option value="lose">Lose Weight</option>
+    <option value="gain">Gain Weight</option>
+    <option value="maintain">Maintain</option>
+</select>
+<br><br>
+
+<button onclick="goToCalculator()">Start Your Program</button>
+
+<script>
+function getParameter(name) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(name);
+}
+
+let first = getParameter("first");
+let last = getParameter("last");
+let gender = getParameter("gender");
+
+document.getElementById("welcome").innerText = "Hello, " + first + " "  + "!";
+document.getElementById("greetingBefore").innerText = "We're excited to be part of your positive change⚡";
+
+function goToCalculator() {
+    let goal = document.getElementById("goal").value;
+
+    let greetingAfter = "";
+    if(goal === "lose") greetingAfter = "Time to lose some fat! 💪";
+    else if(goal === "gain") greetingAfter = "Let's build some muscle! 🏋";
+    else greetingAfter = "Keep up your healthy routine! 🌿";
+
+    document.getElementById("greetingAfter").innerText = greetingAfter;
+
+    setTimeout(function() {
+        window.location.href = "calculator.html?goal=" + goal;
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
